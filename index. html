@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Happy Birthday Esther</title>
+
+  <!-- Background music -->
+  <audio id="music" autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+
+  <style>
+    body {
+      margin: 0;
+      background: #0f172a;
+      color: #e5e7eb;
+      font-family: 'Courier New', monospace;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .code-box {
+      background: #020617;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 0 30px rgba(255, 192, 203, 0.4);
+      animation: zoomIn 2s ease;
+      max-width: 700px;
+    }
+
+    .line {
+      font-size: 20px;
+      line-height: 1.6;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 3px solid pink;
+      width: 0;
+      animation: typing 4s steps(40, end) forwards;
+    }
+
+    .pink { color: #f472b6; }
+    .blue { color: #60a5fa; }
+    .yellow { color: #facc15; }
+    .green { color: #4ade80; }
+
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+    @keyframes zoomIn {
+      from { transform: scale(0.6); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .heart {
+      position: absolute;
+      color: pink;
+      font-size: 20px;
+      animation: floatUp 6s infinite;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(100vh); opacity: 1; }
+      to { transform: translateY(-10vh); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body onclick="playMusic()">
+
+  <div class="code-box">
+    <div class="line">
+      <span class="blue">def</span> <span class="yellow">birthday_message</span>():
+    </div>
+    <div class="line" style="animation-delay:4s">
+      &nbsp;&nbsp;<span class="green">print</span>(<span class="pink">"🎉 Happy Birthday Esther 🎉"</span>)
+    </div>
+    <div class="line" style="animation-delay:8s">
+      &nbsp;&nbsp;<span class="green">print</span>(<span class="pink">"You are truly special 💖"</span>)
+    </div>
+    <div class="line" style="animation-delay:12s">
+      &nbsp;&nbsp;<span class="green">print</span>(<span class="pink">"Keep shining like a star ✨"</span>)
+    </div>
+    <div class="line" style="animation-delay:16s">
+      <span class="yellow">birthday_message</span>()
+    </div>
+  </div>
+
+  <script>
+    function playMusic() {
+      document.getElementById("music").play();
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "💗";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 25 + 15 + "px";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+
+    setInterval(createHeart, 300);
+  </script>
+
+</body>
+</html>
